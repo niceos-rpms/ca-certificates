@@ -1,0 +1,258 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://niceos.ru/packages/ca-certificates"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MPLv2.0 and MIT and GPLv3+"
+          }
+        }
+      ],
+      "name": "ca-certificates",
+      "properties": [
+        {
+          "name": "niceos:package_dir",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "niceos:evr",
+          "value": "1.16.1-1"
+        },
+        {
+          "name": "niceos:spec_sha256",
+          "value": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854"
+        },
+        {
+          "name": "niceos:lock_sha256",
+          "value": "92ade29d4902bc14b7374cd9125fc8fde692b9392a81e3f2b7a19987d2232c8d"
+        }
+      ],
+      "purl": "pkg:rpm/ca-certificates@1.16.1-1",
+      "type": "library",
+      "version": "1.16.1-1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98c7e6fded1938b972d0177b5d5e925d318be87f84ee9e4cad680656a8c29414"
+        }
+      ],
+      "name": "v1.16.1.tar.gz",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "0"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "https://github.com/lfs-book/make-ca/archive/refs/tags/v1.16.1.tar.gz"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "v1.16.1.tar.gz"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504"
+        }
+      ],
+      "name": "russian_trusted_root_ca_pem.crt",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "russian_trusted_root_ca_pem.crt"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6"
+        }
+      ],
+      "name": "russian_trusted_sub_ca_pem.crt",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "2"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "russian_trusted_sub_ca_pem.crt"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c71de390232b5c74c0318d3e9164c0393fc0cfda75cc8ab82a4a614ea9af140"
+        }
+      ],
+      "name": "ca-bundle.crt",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "3"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "ca-bundle.crt"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "ca-bundle.crt"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f0de846d6fa1b8242fcf0d1920172fdba208cc0b344fc5412c22d7b1aebd628"
+        }
+      ],
+      "name": "remove-expired-certs.sh",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "4"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "remove-expired-certs.sh"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "remove-expired-certs.sh"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25bcdf3868a12f4e964926f2e9e15f244845d41c053fd99a0bbe8d473815692b"
+        }
+      ],
+      "name": "pythoncerts.sh",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "5"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "pythoncerts.sh"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "pythoncerts.sh"
+        }
+      ],
+      "type": "file"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://niceos.ru/packages/ca-certificates"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MPLv2.0 and MIT and GPLv3+"
+          }
+        }
+      ],
+      "name": "ca-certificates",
+      "properties": [
+        {
+          "name": "niceos:package_dir",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "niceos:evr",
+          "value": "1.16.1-1"
+        },
+        {
+          "name": "niceos:spec_sha256",
+          "value": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854"
+        },
+        {
+          "name": "niceos:lock_sha256",
+          "value": "92ade29d4902bc14b7374cd9125fc8fde692b9392a81e3f2b7a19987d2232c8d"
+        }
+      ],
+      "purl": "pkg:rpm/ca-certificates@1.16.1-1",
+      "type": "library",
+      "version": "1.16.1-1"
+    },
+    "tools": [
+      {
+        "name": "mkcore.py",
+        "vendor": "NiceSOFT",
+        "version": "4.0"
+      }
+    ]
+  },
+  "specVersion": "1.4",
+  "version": 1
+}

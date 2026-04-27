@@ -1,0 +1,68 @@
+{
+  "actions": [],
+  "diff": {
+    "package": "ca-certificates",
+    "package_fields": {
+      "epoch": {
+        "changed": false,
+        "new": null,
+        "old": null
+      },
+      "evr": {
+        "changed": false,
+        "new": "1.16.1-1",
+        "old": "1.16.1-1"
+      },
+      "name": {
+        "changed": false,
+        "new": "ca-certificates",
+        "old": "ca-certificates"
+      },
+      "release": {
+        "changed": false,
+        "new": "1",
+        "old": "1"
+      },
+      "version": {
+        "changed": false,
+        "new": "1.16.1",
+        "old": "1.16.1"
+      }
+    },
+    "sources": {
+      "added": [],
+      "changed_same_name": [],
+      "kind_or_index_changed": [],
+      "new_total": 6,
+      "old_total": 6,
+      "removed": [],
+      "unchanged": [
+        "ca-bundle.crt",
+        "pythoncerts.sh",
+        "remove-expired-certs.sh",
+        "russian_trusted_root_ca_pem.crt",
+        "russian_trusted_sub_ca_pem.crt",
+        "v1.16.1.tar.gz"
+      ]
+    },
+    "spec": {
+      "changed_vs_dst": false,
+      "changed_vs_lock": false,
+      "dst_sha256": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854",
+      "exists_in_core": true,
+      "new_sha256": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854",
+      "old_lock_sha256": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854"
+    },
+    "spec_file": "ca-certificates.spec",
+    "status": "existing"
+  },
+  "dry_run": false,
+  "generator": {
+    "name": "mkcore.py",
+    "vendor": "NiceSOFT",
+    "version": "4.0"
+  },
+  "mode": "update",
+  "package": "ca-certificates",
+  "run_id": "20260427T175349Z"
+}

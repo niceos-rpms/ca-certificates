@@ -1,0 +1,182 @@
+{
+  "cpe_candidates": [
+    {
+      "confidence": 0.55,
+      "cpe": "cpe:2.3:a:lfs-book:make-ca:*:*:*:*:*:*:*:*",
+      "reason": "github lfs-book/make-ca"
+    },
+    {
+      "confidence": 0.15,
+      "cpe": "cpe:2.3:a:ca-certificates:ca-certificates:*:*:*:*:*:*:*:*",
+      "reason": "fallback package name"
+    }
+  ],
+  "dependencies_from_spec": {
+    "BuildRequires": [
+      "openssl",
+      "p11-kit"
+    ],
+    "Provides": [
+      "ca-certificates-mozilla = 1.16.1-1",
+      "ca-certificates-pki",
+      "make-ca"
+    ],
+    "Requires": [
+      "trust",
+      "update-ca-trust",
+      "ca-certificates = 1.16.1-1",
+      "ca-certificates-pki = 1.16.1-1",
+      "nss",
+      "openssl",
+      "openssl-libs",
+      "p11-kit",
+      "p11-kit-trust",
+      "sed",
+      "update-ca-trust"
+    ]
+  },
+  "generator": {
+    "name": "mkcore.py",
+    "vendor": "NiceSOFT",
+    "version": "4.0"
+  },
+  "identifiers": {
+    "purl_rpm": "pkg:rpm/ca-certificates@1.16.1-1"
+  },
+  "language_ecosystems": {
+    "pypi": {
+      "enabled": false,
+      "name": null,
+      "version": null
+    }
+  },
+  "last_diff_summary": {
+    "has_changes": false,
+    "sources_added": 0,
+    "sources_changed_same_name": 0,
+    "sources_removed": 0,
+    "spec_changed": false
+  },
+  "lock_sha256": "92ade29d4902bc14b7374cd9125fc8fde692b9392a81e3f2b7a19987d2232c8d",
+  "metadata_format": 2,
+  "package_dir": "ca-certificates",
+  "package_dir_policy": "spec-basename",
+  "paths": {
+    "change_report": "METADATA/change-report.json",
+    "extra_gost_manifest": "SOURCES/sources.extra.gost",
+    "extra_sha256_manifest": "SOURCES/sources.extra.sha256",
+    "gost_manifest": "SOURCES/sources.gost",
+    "grype": null,
+    "lock": "SOURCES/sources.lock.json",
+    "openvex": null,
+    "sbom": "SBOM/sbom.cdx.json",
+    "sha256_manifest": "SOURCES/sources.sha256",
+    "sources_dir": "SOURCES",
+    "spec": "SPECS/ca-certificates.spec",
+    "trivy": null,
+    "vulns_summary": null
+  },
+  "sources": {
+    "items": [
+      {
+        "dst_name": "v1.16.1.tar.gz",
+        "gost12": "6958e9966a08018e3c9ee1889b983cbdeb6d1d7b28027a4fbf86c376e667e521",
+        "index": 0,
+        "kind": "Source",
+        "pool_path": "v1.16.1.tar.gz",
+        "remote_url": "https://github.com/lfs-book/make-ca/archive/refs/tags/v1.16.1.tar.gz",
+        "sha256": "98c7e6fded1938b972d0177b5d5e925d318be87f84ee9e4cad680656a8c29414",
+        "size": 38185,
+        "token": "https://github.com/lfs-book/make-ca/archive/refs/tags/v1.16.1.tar.gz",
+        "wanted": "v1.16.1.tar.gz"
+      },
+      {
+        "dst_name": "russian_trusted_root_ca_pem.crt",
+        "gost12": "d7ab7908eda43a184ee93fdcce44908ffa5b1475df8345d166414062db3dac13",
+        "index": 1,
+        "kind": "Source",
+        "pool_path": "russian_trusted_root_ca_pem.crt",
+        "remote_url": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+        "sha256": "936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504",
+        "size": 2088,
+        "token": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+        "wanted": "russian_trusted_root_ca_pem.crt"
+      },
+      {
+        "dst_name": "russian_trusted_sub_ca_pem.crt",
+        "gost12": "a18cc08fc91951c3ee8a7301153cf7b9dcfc01900bcdcbc70b3c4b4446178619",
+        "index": 2,
+        "kind": "Source",
+        "pool_path": "russian_trusted_sub_ca_pem.crt",
+        "remote_url": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt",
+        "sha256": "f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6",
+        "size": 2616,
+        "token": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt",
+        "wanted": "russian_trusted_sub_ca_pem.crt"
+      },
+      {
+        "dst_name": "ca-bundle.crt",
+        "gost12": "77051f6c004d7b6e445e74fa0ce7a88b64ba619ab95c7b2745a5e78f193a3aec",
+        "index": 3,
+        "kind": "Source",
+        "pool_path": "ca-bundle.crt",
+        "remote_url": null,
+        "sha256": "7c71de390232b5c74c0318d3e9164c0393fc0cfda75cc8ab82a4a614ea9af140",
+        "size": 229700,
+        "token": "ca-bundle.crt",
+        "wanted": "ca-bundle.crt"
+      },
+      {
+        "dst_name": "remove-expired-certs.sh",
+        "gost12": "62d9347e9e462db1e16a251bb895c4122486d5ed12ac88709e105e0fe6235197",
+        "index": 4,
+        "kind": "Source",
+        "pool_path": "remove-expired-certs.sh",
+        "remote_url": null,
+        "sha256": "4f0de846d6fa1b8242fcf0d1920172fdba208cc0b344fc5412c22d7b1aebd628",
+        "size": 710,
+        "token": "remove-expired-certs.sh",
+        "wanted": "remove-expired-certs.sh"
+      },
+      {
+        "dst_name": "pythoncerts.sh",
+        "gost12": "c65a161bdb2363c735302bed30e40d7766bc78fd80606b647a5e9a98eea41a0b",
+        "index": 5,
+        "kind": "Source",
+        "pool_path": "pythoncerts.sh",
+        "remote_url": null,
+        "sha256": "25bcdf3868a12f4e964926f2e9e15f244845d41c053fd99a0bbe8d473815692b",
+        "size": 136,
+        "token": "pythoncerts.sh",
+        "wanted": "pythoncerts.sh"
+      }
+    ],
+    "patches_total": 0,
+    "sources_total": 6,
+    "total": 6
+  },
+  "spec": {
+    "epoch": null,
+    "evr": "1.16.1-1",
+    "gost12": "393b61fd8bdb5498706c02a425306be897ea81d0622e580e3b0103c201def025",
+    "license": "MPLv2.0 and MIT and GPLv3+",
+    "name_tag": "ca-certificates",
+    "preprocessed_sha256": "dc5d0f02ddd4f88363520d0dd57bc6e231a4ee464764d79e8230bf1f00122c04",
+    "release": "1",
+    "sha256": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854",
+    "summary": "Utilities for managing CA certificates",
+    "url": "https://niceos.ru/packages/ca-certificates",
+    "version": "1.16.1"
+  },
+  "upstream_hints": {
+    "github": [
+      "lfs-book/make-ca"
+    ],
+    "gitlab": [],
+    "hosts": [
+      "github.com",
+      "gu-st.ru",
+      "niceos.ru"
+    ]
+  }
+}
