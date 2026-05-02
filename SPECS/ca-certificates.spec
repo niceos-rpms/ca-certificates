@@ -8,7 +8,7 @@
 
 Name:           ca-certificates
 Version:        1.16.1
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Utilities for managing CA certificates
 Summary(ru):    Утилиты для управления сертификатами CA
 License:        MPL-2.0 AND (MIT OR GPL-3.0-or-later)
