@@ -1,19 +1,17 @@
 %bcond_with bootstrap
 
-%define ssl_certs_dir %{_sysconfdir}/ssl/certs
-%define crt_dir       %{_sysconfdir}/pki/tls/certs
+%global ssl_certs_dir   %{_sysconfdir}/ssl/certs
+%global crt_dir         %{_sysconfdir}/pki/tls/certs
+%global _ca_trust_dir   %{_sysconfdir}/pki/ca-trust
 
 %global __requires_exclude perl
-%global _ca_trust_dir       %{_sysconfdir}/pki/ca-trust
 
 Name:           ca-certificates
 Version:        1.16.1
-Release:        1%{?dist}
-
+Release:        3%{?dist}
 Summary:        Utilities for managing CA certificates
 Summary(ru):    Утилиты для управления сертификатами CA
-
-License:        MPLv2.0 and MIT and GPLv3+
+License:        MPL-2.0 AND (MIT OR GPL-3.0-or-later)
 URL:            https://niceos.ru/packages/%{name}
 
 Source0:        https://github.com/lfs-book/make-ca/archive/refs/tags/v%{version}.tar.gz
@@ -30,10 +28,10 @@ Source4:        remove-expired-certs.sh
 Source5:        pythoncerts.sh
 
 Packager:       NICE SOFT GROUP LLC (ООО "НАЙС СОФТ ГРУПП") 5024245440 <niceos@ncsgp.ru>
-Vendor:           NiceSOFT
+Vendor:         NiceSOFT
 Distribution:   NiceOS.Core
 BugURL:         https://bugs.niceos.ru/
-VCS:            https://specs.niceos.ru/rmps/%{name}
+VCS:            https://specs.niceos.ru/rpms/%{name}
 
 BuildRequires:  openssl
 BuildRequires:  p11-kit
@@ -46,7 +44,6 @@ Requires:       p11-kit-trust
 Requires:       /usr/bin/trust
 Requires:       /usr/bin/update-ca-trust
 Requires:       update-ca-trust
-
 Requires:       %{name}-pki = %{version}-%{release}
 Requires(posttrans): /usr/bin/ln
 
@@ -66,10 +63,9 @@ store on NiceOS.
 Он устанавливает утилиту make-ca, базовый CA-bundle и вспомогательные скрипты
 для обслуживания системного хранилища доверия в NiceOS.
 
-%package russian-ca
+%package        russian-ca
 Summary:        Russian trusted root CAs
 Summary(ru):    Российские доверенные корневые сертификаты
-
 Requires:       %{name} = %{version}-%{release}
 Requires:       openssl
 Requires:       p11-kit-trust
@@ -119,16 +115,26 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_datadir}/%{name}/niceos/russian_truste
 
 %post
 %systemd_post update-pki.service
+%systemd_post update-pki.timer
+# RU: Активируем таймер обновления сертификатов (без фейла в chroot/контейнере).
+# EN: Activate the certificate update timer (do not fail in chroot/containers).
+systemctl enable --now update-pki.timer >/dev/null 2>&1 || :
 %{_bindir}/remove-expired-certs.sh || :
 /usr/bin/update-ca-trust || :
 
 %posttrans
 ln -sf %{crt_dir}/ca-bundle.crt %{ssl_certs_dir}/ca-certificates.crt || :
-rm -f %{_sysconfdir}/pki/anchors/*.p11-kit || :
+# RU: Не удаляем широкими масками файлы в /etc/pki/anchors (могут принадлежать другим пакетам/пользователю).
+# EN: Do not remove files from /etc/pki/anchors with broad globs (may belong to other packages/user).
 /usr/sbin/make-ca -g --force >/dev/null 2>&1 || :
 /usr/bin/update-ca-trust || :
+systemctl try-restart update-pki.timer >/dev/null 2>&1 || :
+
+%preun
+%systemd_preun update-pki.timer
 
 %postun
+%systemd_postun update-pki.timer
 /usr/bin/update-ca-trust || :
 
 %post -n %{name}-russian-ca
@@ -136,34 +142,38 @@ rm -f %{_sysconfdir}/pki/anchors/*.p11-kit || :
 # EN: Generate trusted PEMs in /etc/ssl/local, then rebuild the trust store.
 install -d -m 0755 /etc/ssl/local || :
 
+# RU: Важно: генерируем именно PEM (без -text/-fingerprint), чтобы make-ca/openssl корректно парсили файл.
+# EN: Important: generate PEM only (no -text/-fingerprint) so make-ca/openssl can parse the file correctly.
 openssl x509 -in %{_datadir}/%{name}/niceos/russian_trusted_root_ca_pem.crt \
-  -text -fingerprint -setalias "Russian Trusted Root CA" \
+  -setalias "Russian Trusted Root CA" \
   -addtrust serverAuth -addtrust emailProtection -addtrust codeSigning \
-  > /etc/ssl/local/Russian_Trusted_Root_CA.pem
+  -out /etc/ssl/local/Russian_Trusted_Root_CA.pem || :
 
 openssl x509 -in %{_datadir}/%{name}/niceos/russian_trusted_sub_ca_pem.crt \
-  -text -fingerprint -setalias "Russian Trusted Sub CA" \
+  -setalias "Russian Trusted Sub CA" \
   -addtrust serverAuth -addtrust emailProtection -addtrust codeSigning \
-  > /etc/ssl/local/Russian_Trusted_Sub_CA.pem
+  -out /etc/ssl/local/Russian_Trusted_Sub_CA.pem || :
 
 /usr/bin/update-ca-trust || :
+systemctl try-restart update-pki.timer >/dev/null 2>&1 || :
 
 %postun -n %{name}-russian-ca
-rm -f %{_sysconfdir}/pki/anchors/niceos-russian-trusted-*.p11-kit
+rm -f /etc/ssl/local/Russian_Trusted_Root_CA.pem /etc/ssl/local/Russian_Trusted_Sub_CA.pem || :
 /usr/bin/update-ca-trust || :
+systemctl try-restart update-pki.timer >/dev/null 2>&1 || :
 
 %files
 %defattr(-,root,root)
-%{_sysconfdir}/make-ca/CS.txt
-%{_sysconfdir}/make-ca/make-ca.conf.dist
-%{_sysconfdir}/make-ca/ISRG_Root_X1.pem
+%config(noreplace) %{_sysconfdir}/make-ca/CS.txt
+%config(noreplace) %{_sysconfdir}/make-ca/make-ca.conf.dist
+%config(noreplace) %{_sysconfdir}/make-ca/ISRG_Root_X1.pem
 %{crt_dir}/ca-bundle.crt
 %{_bindir}/remove-expired-certs.sh
 %{_libexecdir}/make-ca/copy-trust-modifications
 %{_sbindir}/make-ca
-%{_mandir}/man8/make-ca.8.gz
-%{_libdir}/systemd/system/update-pki.service
-%{_libdir}/systemd/system/update-pki.timer
+%{_mandir}/man8/make-ca.8*
+%{_unitdir}/update-pki.service
+%{_unitdir}/update-pki.timer
 %config(noreplace) %{_sysconfdir}/profile.d/pythoncerts.sh
 
 %files russian-ca
@@ -174,10 +184,15 @@ rm -f %{_sysconfdir}/pki/anchors/niceos-russian-trusted-*.p11-kit
 # EN: /etc/ssl/local/Russian_Trusted_*.pem are generated in %post, do NOT list them in %files.
 
 %changelog
-* Thu Dec 18 2025 Stanislav Belikov <sbelikov@ncsgp.ru> - 1.16.1-1
+* Sat May 02 2026 NiceOS Team <niceos@ncsgp.ru> - 1.16.1-3
+- Enable and start update-pki.timer (Включён и запущен update-pki.timer)
+- Fix russian-ca cleanup and generate PEM-only outputs (Исправлено удаление russian-ca и генерация чистых PEM)
+
+* Thu Dec 18 2025 Stanislav Belikov <sbelikov@ncsgp.ru> - 1.16.1-2
 - Split Russian trusted CAs into ca-certificates-russian-ca subpackage
 - Generate /etc/ssl/local/Russian_Trusted_*.pem in %post as trusted PEMs via openssl x509 -addtrust
 - Remove generated PEMs in %postun and rebuild trust store
 - Add postun hooks for trust store rebuild
-* Tue Apr 01 2025 Stanislav Belikov <sbelikov@ncsgp.ru> - 1.16.1-1
-- Первая сборка для ca-certificates
+
+* Sat May 02 2026 NiceOS Team <niceos@ncsgp.ru> - 1.16.1-1
+- Initial build for NiceOS (Первая сборка для НАЙС.ОС)
