@@ -11,7 +11,7 @@
       "licenses": [
         {
           "license": {
-            "name": "MPLv2.0 and MIT and GPLv3+"
+            "name": "MPL-2.0 AND (MIT OR GPL-3.0-or-later)"
           }
         }
       ],
@@ -23,20 +23,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "1.16.1-1"
+          "value": "1.16.1-3"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854"
+          "value": "bbe63ed1a3c0b72ace81cd5e41c108c714206a4ed9bf32ad5780a384f9486ba7"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "92ade29d4902bc14b7374cd9125fc8fde692b9392a81e3f2b7a19987d2232c8d"
+          "value": "77ebe98d77d082a2a18082edca51ee3ca36be53683d52b8df6bd9f46cb886da7"
         }
       ],
-      "purl": "pkg:rpm/ca-certificates@1.16.1-1",
+      "purl": "pkg:rpm/ca-certificates@1.16.1-3",
       "type": "library",
-      "version": "1.16.1-1"
+      "version": "1.16.1-3"
     },
     {
       "hashes": [
@@ -218,7 +218,7 @@
       "licenses": [
         {
           "license": {
-            "name": "MPLv2.0 and MIT and GPLv3+"
+            "name": "MPL-2.0 AND (MIT OR GPL-3.0-or-later)"
           }
         }
       ],
@@ -230,20 +230,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "1.16.1-1"
+          "value": "1.16.1-3"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "dc625a729525691748cbc531f07dc493f2969bc6c3f3df8416ea60febe9e6854"
+          "value": "bbe63ed1a3c0b72ace81cd5e41c108c714206a4ed9bf32ad5780a384f9486ba7"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "92ade29d4902bc14b7374cd9125fc8fde692b9392a81e3f2b7a19987d2232c8d"
+          "value": "77ebe98d77d082a2a18082edca51ee3ca36be53683d52b8df6bd9f46cb886da7"
         }
       ],
-      "purl": "pkg:rpm/ca-certificates@1.16.1-1",
+      "purl": "pkg:rpm/ca-certificates@1.16.1-3",
       "type": "library",
-      "version": "1.16.1-1"
+      "version": "1.16.1-3"
     },
     "tools": [
       {
