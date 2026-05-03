@@ -194,5 +194,5 @@ systemctl try-restart update-pki.timer >/dev/null 2>&1 || :
 - Remove generated PEMs in %postun and rebuild trust store
 - Add postun hooks for trust store rebuild
 
-* Sat May 02 2026 NiceOS Team <niceos@ncsgp.ru> - 1.16.1-1
+* Sat May 10 2025 NiceOS Team <niceos@ncsgp.ru> - 1.16.1-1
 - Initial build for NiceOS (Первая сборка для НАЙС.ОС)
