@@ -83,7 +83,7 @@
     "dir": "ca-certificates",
     "dir_policy": "spec-basename",
     "epoch": null,
-    "evr": "1.16.1-3",
+    "evr": "1.16.1-3.niceosc5",
     "name": "ca-certificates",
     "release": "3",
     "version": "1.16.1"
